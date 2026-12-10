@@ -3,7 +3,9 @@ package seminar.task05
 data class Student(val name: String, val score: Int)
 
 fun passingNames(students: Sequence<Student>, minScore: Int): Sequence<String> {
-    TODO("Верните ленивую последовательность имён прошедших учеников")
+    return students
+        .filter{it.score >= minScore}
+        .map{it.name}
 }
 
 fun selectValues(
@@ -12,5 +14,9 @@ fun selectValues(
     predicate: (Int) -> Boolean,
     transform: (Int) -> Int,
 ): List<Int> {
-    TODO("Получите первые подходящие значения без лишних вычислений")
+    return source
+        .takeWhile(predicate)
+        .take(limit)
+        .map(transform)
+        .toList()
 }
