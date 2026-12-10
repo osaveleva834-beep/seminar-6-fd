@@ -6,6 +6,7 @@ fun applyTwice(value: Int, operation: (Int) -> Int): Int {
 
 fun <T, R> transformList(values: List<T>, transform: (T) -> R): List<R> {
     return values.map(transform)
+
 }
 
 fun normalizeName(name: String): String {
