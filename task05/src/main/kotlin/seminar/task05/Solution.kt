@@ -14,6 +14,10 @@ fun selectValues(
     predicate: (Int) -> Boolean,
     transform: (Int) -> Int,
 ): List<Int> {
+    require(limit >= 0){
+        "Limit must be non-negative"
+    }
+    if (limit == 0) return emptyList()
     return source
         .takeWhile(predicate)
         .take(limit)
